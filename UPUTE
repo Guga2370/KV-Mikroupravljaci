@@ -1,0 +1,40 @@
+Što rade fileovi (najjednostavnije)
+
+Zamisli da pišeš upute za robota. Umjesto jedne goleme knjige, napraviš više malih sa svojom temom.
+
+OMS_prezime.ino je šef. Kaže: "Prvo sve uključi, pa onda u krug ponavljaj: provjeri tipkalo, provjeri svjetlo..." Ovo je jedini file koji pokrećeš.
+
+timer.c i timer.h su sat. Svake 1 milisekunde otkucaju. Zato program zna koliko je vremena prošlo, bez zaustavljanja.
+
+.h je popis onoga što sat zna (kao jelovnik).
+.c je kako to stvarno radi (kao kuhinja).
+
+led.h je prekidač za svjetlo. Zna: upali, ugasi, promijeni.
+
+button.c i button.h je tipkalo. Zna javiti "netko me je pritisnuo". Ignorira drhtanje kontakta (debouncing), da jedan pritisak ne računa kao deset.
+
+adc.c i adc.h je oko. Čita koliko je svijetlo i pretvara u broj od 0 do 100%.
+
+Šef (.ino) zove ostale: "Satu, daj vrijeme", "Oko, koliko je svijetlo?", "Tipkalo, jesi li pritisnuto?". Zato svi moraju biti u istoj mapi.
+
+Što radiš kad složiš sklop
+
+Sve se radi na računalu, u programu koji se zove Arduino IDE. Ništa ne pokrećeš na mobitelu ni na samoj pločici.
+
+Spoji Nano na računalo USB kabelom.
+Otvori Arduino IDE. Ako ga nema na računalu na faksu, to je program s plavom ikonom i znakom ∞.
+File → Open i odaberi OMS_prezime.ino iz svoje mape. Ostali filovi se sami otvore kao tabovi.
+Odaberi pločicu: Tools → Board → Arduino Nano.
+Odaberi procesor: Tools → Processor → ATmega328P. Ako kasnije ne radi, probaj "ATmega328P (Old Bootloader)".
+Odaberi port: Tools → Port → onaj koji se pojavi kad uključiš Nano (npr. COM3).
+Klikni Upload (strelica udesno u gornjem lijevom kutu). Program se prebacuje u Nano. Kad piše "Done uploading", gotovo je.
+Otvori Serial monitor: Tools → Serial Monitor (ili ikona povećala gore desno). Dolje desno postavi brzinu 9600 baud.
+Što bi trebao vidjeti
+U Serial monitoru svakih pola sekunde piše ADC=... svjetlina=...%.
+Kad pritisneš tipkalo, LED se upali ili ugasi, a piše LED ON ili LED OFF.
+Ako nešto pođe po zlu
+Crvena greška kod Upload-a: kopiraj tekst pa mi ga pošalji.
+Nema porta: zamijeni USB kabel (neki služe samo za punjenje).
+Serial monitor ispisuje čudne znakove: brzina nije 9600.
+
+Što ti je još nejasno?

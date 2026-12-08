@@ -2,14 +2,14 @@
 #include "timer.h"
 #include <avr/io.h>
 
-/* Tipkalo na PD3 (Arduino D3) */
+/* Tipkalo na PD3  */
 #define BUTTON_DDR         DDRD
 #define BUTTON_PORT        PORTD
 #define BUTTON_PIN_REG     PIND
 #define BUTTON_BIT         PD3
 #define BUTTON_DEBOUNCE_MS 30UL
 
-/* Interno stanje modula, vanjski kod do njega ne smije */
+/* Interno stanje modula */
 static bool     stable_pressed = false;  /* debouncano stanje */
 static bool     last_raw       = false;  /* zadnje sirovo ocitanje */
 static uint32_t last_change_ms = 0;      /* kad se sirovo ocitanje zadnji put promijenilo */
